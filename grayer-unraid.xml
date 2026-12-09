@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
 <Container version="2">
   <Name>Grayer</Name>
-  <Repository>ghcr.io/vwdewaal/grayerserver@sha256:b328564f97f715959b52cb3a6cfcc653ead705b5aa1dce99037d0b0d0d2280ef</Repository>
+  <Repository>ghcr.io/vwdewaal/grayerserver@sha256:b35ca016e8a61c6cd710a39b9c790322e2d6cd4251ae2df2a2d65fd5c780de0d</Repository>
   <Registry>https://ghcr.io/vwdewaal/grayerserver</Registry>
   <Network>bridge</Network>
   <Privileged>false</Privileged>
-  <Overview>Invited Grayer Beta with automatic trusted HTTPS. Choose separate config, backups and transcode folders and your existing media folder. Enter this Unraid server's private LAN IP. After starting, open the secure setup link shown in the container log, approve with Grayer sign-in, then use the generated HTTPS hostname. No certificate files or DNS/CA credentials are required. Remote transport needs its separate private gateway configuration. Manual updates; no privileged updater.</Overview>
+  <Overview>CANDIDATE ONLY: grayer.tv automatic HTTPS. Do not install until exact new image qualification, genuine registry digest and final package approval. Invited Grayer Beta with automatic trusted HTTPS. Choose separate config, backups and transcode folders and your existing media folder. Enter this Unraid server's private LAN IP. After starting, open the secure setup link shown in the container log, approve with Grayer sign-in, then use the generated HTTPS hostname. No certificate files or DNS/CA credentials are required. Remote transport needs its separate private gateway configuration. Manual updates; no privileged updater.</Overview>
   <ExtraParams>--user=99:100 --read-only --cap-drop=ALL --security-opt=no-new-privileges --tmpfs=/tmp:rw,nosuid,nodev,noexec,size=64m</ExtraParams>
   <Config Name="HTTPS" Target="8920" Default="8920" Mode="tcp" Description="Native HTTPS. If this host port changes, change Published HTTPS port below to the identical number." Type="Port" Display="always" Required="true" Mask="false">8920</Config>
   <Config Name="Appdata" Target="/config" Default="/mnt/user/appdata/grayer" Mode="rw" Description="Fresh install: choose an unused folder. Upgrade: retain the exact existing appdata mapping; do not reset identity." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/grayer</Config>
